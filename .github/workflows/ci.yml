@@ -1,0 +1,14 @@
+name: CI - Introdução
+on:
+  push:
+    branches: [test]
+  pull_request:
+    branches: [main]
+jobs:
+  hello:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout do código
+        uses: actions/checkout@v4
+      - name: Dizer olá
+        run: echo "Olá, CI! Commit ${{ github.sha }}"
