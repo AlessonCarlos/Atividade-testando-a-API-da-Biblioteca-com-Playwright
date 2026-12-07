@@ -1,14 +1,16 @@
-name: CI - Introdução
+name: CI
 on:
   push:
-    branches: [test]
+    branches: [main]
   pull_request:
     branches: [main]
 jobs:
-  hello:
+  testes:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout do código
-        uses: actions/checkout@v4
-      - name: Dizer olá
-        run: echo "Olá, CI! Commit ${{ github.sha }}"
+      - uses: actions/checkout@v4      # baixa o código
+      - uses: actions/setup-node@v4    # instala o Node
+        with:
+          node-version: 22
+      - run: npm ci                    # instala as dependências
+      - run: npm test                  # roda os testes
